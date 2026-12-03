@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="LiteTube is a lightweight YouTube video browser.">
+  <title>LiteTube — YouTube, lighter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="LiteTube home"><span class="brand-mark" aria-hidden="true">▶</span><span>LiteTube</span></a>
+    <form id="search-form" class="search" role="search">
+      <label class="visually-hidden" for="search-input">Search YouTube</label>
+      <input id="search-input" type="search" placeholder="Search YouTube videos" autocomplete="off">
+      <button type="submit" aria-label="Search">Search</button>
+    </form>
+    <button id="settings-button" class="icon-button" type="button" title="Settings" aria-label="Settings">⚙</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Main navigation">
+      <button class="nav-item active" data-view="home" type="button"><span aria-hidden="true">⌂</span> Home</button>
+      <button class="nav-item" data-view="watch-later" type="button"><span aria-hidden="true">◷</span> Watch later</button>
+      <button class="nav-item" data-view="history" type="button"><span aria-hidden="true">↶</span> History</button>
+      <div class="sidebar-note">A small, fast way to watch.</div>
+    </aside>
+
+    <main id="main-content">
+      <section id="player-section" class="player-section" aria-label="Video player">
+        <div class="player-wrap" id="player-wrap">
+          <div class="player-placeholder"><span class="play-large" aria-hidden="true">▶</span><p>Choose a video to start watching</p><small>Search for a video or paste a YouTube link above.</small></div>
+        </div>
+        <div class="video-info">
+          <div><h1 id="video-title">Welcome to LiteTube</h1><p id="video-meta">A lightweight YouTube client for your browser.</p></div>
+          <button id="save-current" class="secondary-button" type="button" disabled>＋ Watch later</button>
+        </div>
+      </section>
+
+      <section class="results-section" aria-live="polite">
+        <div class="section-heading"><h2 id="results-heading">Get started</h2><span id="result-count" class="muted"></span></div>
+        <div id="message" class="message">Search YouTube, or paste a video URL into the search box.</div>
+        <div id="results" class="results-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="settings-dialog">
+    <form method="dialog" id="settings-form">
+      <div class="dialog-heading"><div><p class="eyebrow">LITETUBE SETTINGS</p><h2>YouTube Data API key</h2></div><button class="icon-button" value="cancel" aria-label="Close settings">✕</button></div>
+      <p class="muted settings-copy">Search needs a Google YouTube Data API v3 key. Playback and saved videos work without one. The key stays in this browser.</p>
+      <label for="api-key">API key</label>
+      <input id="api-key" type="password" placeholder="Paste your API key" autocomplete="off">
+      <label class="checkbox-label"><input id="remember-key" type="checkbox"> Remember key on this device</label>
+      <div class="dialog-actions"><button id="clear-key" class="text-button" type="button">Clear key</button><button class="primary-button" value="save">Save settings</button></div>
+    </form>
+  </dialog>
+
+  <footer><span>LiteTube is an independent interface and is not affiliated with YouTube or Google.</span><span>Video playback is provided by YouTube.</span></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
