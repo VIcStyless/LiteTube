@@ -1,114 +1,87 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fa">
-  <meta name="description" content="LiteTube is a lightweight, low-overhead way to search and play YouTube videos.">
-  <meta property="og:title" content="LiteTube — YouTube, lighter">
-  <meta property="og:description" content="A lightweight YouTube video browser for a faster, simpler watch experience.">
-  <title>LiteTube — YouTube, lighter</title>
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="LiteTube: descubre y reproduce vídeos de YouTube sin configurar una API key.">
+  <meta property="og:title" content="LiteTube — YouTube, más ligero">
+  <meta property="og:description" content="Busca vídeos sin API key, crea tu cola y guarda favoritos en tu navegador.">
+  <title>LiteTube — YouTube, más ligero</title>
+  <link rel="icon" href="assets/litetube-logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="LiteTube home">
-      <span class="brand-mark" aria-hidden="true">▶</span>
-      <span>LiteTube</span>
-    </a>
-
+    <a class="brand" href="#home" aria-label="LiteTube inicio"><span class="brand-mark" aria-hidden="true">▶</span><span>LiteTube</span><span class="brand-tag">LIGERO</span></a>
     <form id="search-form" class="search" role="search">
-      <label class="visually-hidden" for="search-input">Search YouTube</label>
-      <input id="search-input" type="search" placeholder="Search YouTube videos" autocomplete="off">
-      <button type="submit" aria-label="Search">Search</button>
+      <label class="visually-hidden" for="search-input">Buscar vídeos</label>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="search-input" type="search" placeholder="Busca vídeos o pega un enlace…" autocomplete="off" maxlength="160">
+      <button id="clear-search" class="clear-search" type="button" aria-label="Limpiar búsqueda" hidden>×</button>
+      <button class="search-submit" type="submit" aria-label="Buscar">Buscar</button>
     </form>
-
-    <button id="settings-button" class="icon-button" type="button" title="Settings" aria-label="Settings">⚙</button>
+    <div class="top-actions">
+      <button id="theme-button" class="icon-button" type="button" title="Cambiar tema" aria-label="Cambiar tema">☼</button>
+      <button id="settings-button" class="icon-button" type="button" title="Ajustes" aria-label="Ajustes">⚙</button>
+    </div>
   </header>
 
   <div class="layout">
-    <aside class="sidebar" aria-label="Main navigation">
-      <button class="nav-item active" data-view="home" type="button">
-        <span aria-hidden="true">⌂</span> Home
-      </button>
-      <button class="nav-item" data-view="watch-later" type="button">
-        <span aria-hidden="true">◷</span> Watch later
-      </button>
-      <button class="nav-item" data-view="history" type="button">
-        <span aria-hidden="true">↶</span> History
-      </button>
-      <div class="sidebar-note">A small, fast way to watch.</div>
+    <aside class="sidebar" aria-label="Navegación principal">
+      <p class="sidebar-label">BIBLIOTECA</p>
+      <button class="nav-item active" data-view="home" type="button"><span aria-hidden="true">⌂</span> Inicio</button>
+      <button class="nav-item" data-view="trending" type="button"><span aria-hidden="true">↗</span> Tendencias</button>
+      <button class="nav-item" data-view="watch-later" type="button"><span aria-hidden="true">◷</span> Ver más tarde <span class="nav-count" id="saved-count">0</span></button>
+      <button class="nav-item" data-view="favorites" type="button"><span aria-hidden="true">♡</span> Favoritos <span class="nav-count" id="favorite-count">0</span></button>
+      <button class="nav-item" data-view="history" type="button"><span aria-hidden="true">↶</span> Historial</button>
+      <div class="sidebar-card"><span class="live-dot"></span><strong>Sin API key</strong><small>Búsqueda gratuita mediante instancias públicas de Invidious.</small></div>
+      <p class="sidebar-foot">LiteTube no está afiliado a YouTube.</p>
     </aside>
 
     <main id="main-content">
-      <section id="player-section" class="player-section" aria-label="Video player">
+      <section id="player-section" class="player-section" aria-label="Reproductor">
         <div class="player-wrap" id="player-wrap">
-          <div class="player-placeholder">
-            <span class="play-large" aria-hidden="true">▶</span>
-            <p>Choose a video to start watching</p>
-            <small>Search for a video or paste a YouTube link above.</small>
-          </div>
+          <div class="player-placeholder"><span class="play-large" aria-hidden="true">▶</span><p>Tu próximo vídeo empieza aquí</p><small>Busca algo, pega un enlace o explora tendencias.</small></div>
         </div>
-
         <div class="video-info">
-          <div>
-            <h1 id="video-title">Welcome to LiteTube</h1>
-            <p id="video-meta">A lightweight YouTube client for your browser.</p>
+          <div class="video-heading"><h1 id="video-title">Bienvenido a LiteTube</h1><p id="video-meta">Una experiencia ligera, rápida y sin configuración.</p></div>
+          <div class="player-actions">
+            <button id="queue-current" class="secondary-button" type="button" disabled title="Añadir a la cola">☷ Cola</button>
+            <button id="favorite-current" class="secondary-button" type="button" disabled title="Añadir a favoritos">♡ Favorito</button>
+            <button id="save-current" class="secondary-button" type="button" disabled>＋ Ver más tarde</button>
+            <button id="share-current" class="secondary-button" type="button" disabled title="Copiar enlace">↗ Compartir</button>
           </div>
-          <button id="save-current" class="secondary-button" type="button" disabled>
-            ＋ Watch later
-          </button>
         </div>
       </section>
 
+      <section class="queue-panel" id="queue-panel" hidden>
+        <div class="queue-heading"><div><span class="eyebrow">A CONTINUACIÓN</span><h2>Tu cola <span id="queue-count" class="muted"></span></h2></div><button id="clear-queue" class="text-button" type="button">Vaciar cola</button></div>
+        <div id="queue-list" class="queue-list"></div>
+      </section>
+
       <section class="results-section" aria-live="polite">
-        <div class="section-heading">
-          <h2 id="results-heading">Get started</h2>
-          <span id="result-count" class="muted"></span>
-        </div>
-        <div id="message" class="message">
-          Search YouTube, or paste a video URL into the search box.
-        </div>
+        <div class="section-heading"><div><span class="eyebrow" id="section-eyebrow">EXPLORA</span><h2 id="results-heading">Descubre algo nuevo</h2></div><div class="result-tools"><span id="result-count" class="muted"></span><label class="visually-hidden" for="sort-select">Ordenar vídeos</label><select id="sort-select" aria-label="Ordenar vídeos"><option value="relevance">Relevancia</option><option value="recent">Más recientes</option><option value="oldest">Más antiguos</option><option value="title">Título A–Z</option></select></div></div>
+        <div id="chips" class="chips" aria-label="Búsquedas populares"><button class="chip" data-query="música lo-fi">🎧 Música lo-fi</button><button class="chip" data-query="documentales naturaleza">🌿 Naturaleza</button><button class="chip" data-query="recetas fáciles">🍳 Recetas</button><button class="chip" data-query="tecnología">💻 Tecnología</button><button class="chip" data-query="viajes">✈️ Viajes</button></div>
+        <div id="message" class="message" role="status">Busca vídeos sin API key o explora las tendencias.</div>
         <div id="results" class="results-grid"></div>
+        <button id="load-more" class="load-more" type="button" hidden>Cargar más vídeos</button>
       </section>
     </main>
   </div>
 
   <dialog id="settings-dialog">
     <form method="dialog" id="settings-form">
-      <div class="dialog-heading">
-        <div>
-          <p class="eyebrow">LITETUBE SETTINGS</p>
-          <h2>YouTube Data API key</h2>
-        </div>
-        <button class="icon-button" value="cancel" aria-label="Close settings">✕</button>
-      </div>
-
-      <p class="muted settings-copy">
-        Search needs a Google YouTube Data API v3 key. Playback and saved videos work without one.
-        The key stays in this browser.
-      </p>
-
-      <label for="api-key">API key</label>
-      <input id="api-key" type="password" placeholder="Paste your API key" autocomplete="off">
-
-      <label class="checkbox-label">
-        <input id="remember-key" type="checkbox">
-        Remember key on this device
-      </label>
-
-      <div class="dialog-actions">
-        <button id="clear-key" class="text-button" type="button">Clear key</button>
-        <button class="primary-button" value="save">Save settings</button>
-      </div>
+      <div class="dialog-heading"><div><p class="eyebrow">PERSONALIZA TU EXPERIENCIA</p><h2>Ajustes</h2></div><button class="icon-button" value="cancel" aria-label="Cerrar ajustes">✕</button></div>
+      <p class="muted settings-copy">LiteTube no necesita API key. La búsqueda se sirve desde instancias públicas comunitarias de Invidious; disponibilidad, resultados y límites dependen de esas instancias. Tus listas se guardan en este navegador.</p>
+      <label for="theme-select">Apariencia</label><select id="theme-select" class="settings-select"><option value="system">Seguir sistema</option><option value="dark">Oscuro</option><option value="light">Claro</option></select>
+      <label for="region-select">Región para tendencias</label><select id="region-select" class="settings-select"><option value="US">Estados Unidos</option><option value="ES">España</option><option value="MX">México</option><option value="AR">Argentina</option><option value="CO">Colombia</option><option value="JP">Japón</option><option value="GB">Reino Unido</option></select>
+      <div class="settings-actions"><button id="clear-history" class="text-button" type="button">Borrar historial</button><button class="primary-button" value="save">Listo</button></div>
     </form>
   </dialog>
 
-  <footer>
-    <span>LiteTube is an independent interface and is not affiliated with YouTube or Google.</span>
-    <span>Video playback is provided by YouTube.</span>
-  </footer>
-
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer><span>LiteTube es un proyecto independiente. YouTube y sus vídeos pertenecen a sus respectivos titulares.</span><span>La búsqueda usa instancias públicas de Invidious; pueden cambiar o no estar disponibles.</span></footer>
   <script src="app.js" defer></script>
 </body>
 </html>
