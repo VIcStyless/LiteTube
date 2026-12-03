@@ -2,113 +2,246 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8fa">
-  <meta name="description" content="LiteTube is a lightweight, low-overhead way to search and play YouTube videos.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1012" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="LiteTube is a lightweight, private way to search and watch YouTube videos. No account, no API key, no tracking.">
   <meta property="og:title" content="LiteTube — YouTube, lighter">
-  <meta property="og:description" content="A lightweight YouTube video browser for a faster, simpler watch experience.">
+  <meta property="og:description" content="Search and watch YouTube in a fast, private, framework-free interface. No API key needed.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/litetube-logo.svg">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src https:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; manifest-src 'self'; worker-src 'self'">
   <title>LiteTube — YouTube, lighter</title>
+  <link rel="icon" href="assets/litetube-logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://i.ytimg.com">
   <link rel="stylesheet" href="styles.css">
+  <script src="js/theme.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="LiteTube home">
-      <span class="brand-mark" aria-hidden="true">▶</span>
-      <span>LiteTube</span>
+    <button id="menu-button" class="icon-button menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+
+    <a class="brand" href="#/" aria-label="LiteTube home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="brand-name">LiteTube</span>
     </a>
 
-    <form id="search-form" class="search" role="search">
+    <form id="search-form" class="search" role="search" autocomplete="off">
       <label class="visually-hidden" for="search-input">Search YouTube</label>
-      <input id="search-input" type="search" placeholder="Search YouTube videos" autocomplete="off">
-      <button type="submit" aria-label="Search">Search</button>
+      <div class="search-field">
+        <input id="search-input" type="search" placeholder="Search or paste a YouTube link" enterkeyhint="search"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions">
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+      </div>
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
     </form>
 
-    <button id="settings-button" class="icon-button" type="button" title="Settings" aria-label="Settings">⚙</button>
+    <button id="theme-button" class="icon-button" type="button" title="Toggle theme" aria-label="Toggle dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <button id="settings-button" class="icon-button" type="button" title="Settings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
   </header>
 
   <div class="layout">
-    <aside class="sidebar" aria-label="Main navigation">
-      <button class="nav-item active" data-view="home" type="button">
-        <span aria-hidden="true">⌂</span> Home
-      </button>
-      <button class="nav-item" data-view="watch-later" type="button">
-        <span aria-hidden="true">◷</span> Watch later
-      </button>
-      <button class="nav-item" data-view="history" type="button">
-        <span aria-hidden="true">↶</span> History
-      </button>
-      <div class="sidebar-note">A small, fast way to watch.</div>
-    </aside>
+    <nav id="sidebar" class="sidebar" aria-label="Main navigation">
+      <a class="nav-item" href="#/" data-route="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg> Trending
+      </a>
+      <a class="nav-item" href="#/later" data-route="later">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Watch later
+        <span class="nav-count" id="later-count"></span>
+      </a>
+      <a class="nav-item" href="#/history" data-route="history">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg> History
+      </a>
+      <a class="nav-item" href="#/subscriptions" data-route="subscriptions">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M7 3h10M10 10.5v5l4-2.5z"/></svg> Subscriptions
+      </a>
+      <div id="sub-list" class="sub-list"></div>
+      <div class="sidebar-note">
+        No account. No API key.<br>Everything stays in this browser.
+        <span id="server-status" class="server-status"></span>
+      </div>
+    </nav>
+    <div id="scrim" class="scrim" hidden></div>
 
-    <main id="main-content">
-      <section id="player-section" class="player-section" aria-label="Video player">
-        <div class="player-wrap" id="player-wrap">
-          <div class="player-placeholder">
-            <span class="play-large" aria-hidden="true">▶</span>
-            <p>Choose a video to start watching</p>
-            <small>Search for a video or paste a YouTube link above.</small>
+    <main id="main-content" tabindex="-1">
+      <!-- Watch view -->
+      <section id="watch-view" class="watch" hidden>
+        <div class="watch-main">
+          <div class="player-wrap" id="player-wrap"></div>
+          <div class="video-info">
+            <h1 id="video-title"></h1>
+            <div class="video-bar">
+              <a id="video-channel" class="channel-chip" href="#/">
+                <span class="channel-avatar" id="video-avatar" aria-hidden="true"></span>
+                <span>
+                  <strong id="video-channel-name"></strong>
+                  <small id="video-subs" class="muted"></small>
+                </span>
+              </a>
+              <div class="video-actions">
+                <button id="subscribe-current" class="pill-button" type="button">Subscribe</button>
+                <button id="save-current" class="pill-button" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  <span>Watch later</span>
+                </button>
+                <button id="share-current" class="pill-button" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+                  <span>Share</span>
+                </button>
+                <a id="open-youtube" class="pill-button" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+              </div>
+            </div>
+            <details id="video-description" class="description">
+              <summary id="video-meta"></summary>
+              <div id="video-description-text"></div>
+            </details>
           </div>
+          <section class="comments" aria-labelledby="comments-heading">
+            <h2 id="comments-heading">Comments</h2>
+            <div id="comments-list"></div>
+            <button id="comments-more" class="secondary-button" type="button" hidden>Load comments</button>
+          </section>
         </div>
-
-        <div class="video-info">
-          <div>
-            <h1 id="video-title">Welcome to LiteTube</h1>
-            <p id="video-meta">A lightweight YouTube client for your browser.</p>
+        <aside class="watch-side" aria-label="Related videos">
+          <div class="queue" id="queue" hidden>
+            <div class="queue-head">
+              <strong>Up next</strong>
+              <label class="switch"><input id="autoplay-toggle" type="checkbox"> Autoplay</label>
+            </div>
           </div>
-          <button id="save-current" class="secondary-button" type="button" disabled>
-            ＋ Watch later
-          </button>
-        </div>
+          <div id="related" class="related-list"></div>
+        </aside>
       </section>
 
-      <section class="results-section" aria-live="polite">
+      <!-- List views -->
+      <section id="list-view" class="results-section" aria-live="polite">
+        <header id="channel-header" class="channel-header" hidden>
+          <span class="channel-avatar large" id="channel-avatar" aria-hidden="true"></span>
+          <div>
+            <h1 id="channel-name"></h1>
+            <p id="channel-subs" class="muted"></p>
+          </div>
+          <button id="channel-subscribe" class="pill-button" type="button">Subscribe</button>
+        </header>
         <div class="section-heading">
-          <h2 id="results-heading">Get started</h2>
+          <h2 id="results-heading">Trending</h2>
           <span id="result-count" class="muted"></span>
+          <div class="heading-tools">
+            <select id="sort-select" aria-label="Sort results" hidden>
+              <option value="relevance">Relevance</option>
+              <option value="date">Upload date</option>
+              <option value="views">View count</option>
+              <option value="rating">Rating</option>
+            </select>
+            <button id="list-export" class="text-button" type="button" hidden>Export</button>
+            <button id="list-clear" class="text-button" type="button" hidden>Clear</button>
+          </div>
         </div>
-        <div id="message" class="message">
-          Search YouTube, or paste a video URL into the search box.
-        </div>
+        <div id="message" class="message" hidden></div>
         <div id="results" class="results-grid"></div>
+        <div id="sentinel" class="sentinel" aria-hidden="true"></div>
       </section>
     </main>
   </div>
 
-  <dialog id="settings-dialog">
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
     <form method="dialog" id="settings-form">
       <div class="dialog-heading">
         <div>
           <p class="eyebrow">LITETUBE SETTINGS</p>
-          <h2>YouTube Data API key</h2>
+          <h2 id="settings-title">Settings</h2>
         </div>
         <button class="icon-button" value="cancel" aria-label="Close settings">✕</button>
       </div>
 
-      <p class="muted settings-copy">
-        Search needs a Google YouTube Data API v3 key. Playback and saved videos work without one.
-        The key stays in this browser.
-      </p>
+      <fieldset>
+        <legend>Playback</legend>
+        <label class="checkbox-label"><input id="opt-autoplay" type="checkbox"> Autoplay the next related video</label>
+        <label class="checkbox-label"><input id="opt-hide-shorts" type="checkbox"> Hide Shorts</label>
+        <label class="checkbox-label"><input id="opt-history" type="checkbox"> Keep watch history</label>
+        <label class="checkbox-label"><input id="opt-resume" type="checkbox"> Resume videos where I left off</label>
+        <label for="opt-region">Trending region</label>
+        <select id="opt-region"></select>
+      </fieldset>
 
-      <label for="api-key">API key</label>
-      <input id="api-key" type="password" placeholder="Paste your API key" autocomplete="off">
+      <fieldset>
+        <legend>Server</legend>
+        <p class="muted settings-copy">
+          LiteTube uses public <a href="https://invidious.io" target="_blank" rel="noopener">Invidious</a> and
+          <a href="https://github.com/TeamPiped/Piped" target="_blank" rel="noopener">Piped</a> servers and switches
+          automatically if one is down. You can pin a favourite.
+        </p>
+        <label for="opt-instance">Preferred server (optional)</label>
+        <div class="row">
+          <input id="opt-instance" type="url" list="instance-list" placeholder="Automatic">
+          <button id="test-instance" class="secondary-button" type="button">Test</button>
+        </div>
+        <datalist id="instance-list"></datalist>
+        <p id="instance-result" class="muted small"></p>
+      </fieldset>
 
-      <label class="checkbox-label">
-        <input id="remember-key" type="checkbox">
-        Remember key on this device
-      </label>
+      <details class="advanced">
+        <summary>Advanced: YouTube Data API key (optional)</summary>
+        <p class="muted settings-copy">Not required. Used only as a last fallback for search and trending if every public server fails.</p>
+        <input id="api-key" type="password" placeholder="Paste your API key" autocomplete="off">
+        <label class="checkbox-label"><input id="remember-key" type="checkbox"> Remember key on this device</label>
+      </details>
+
+      <fieldset>
+        <legend>Your data</legend>
+        <div class="row wrap">
+          <button id="export-data" class="secondary-button" type="button">Export backup</button>
+          <label class="secondary-button file-button">Import backup<input id="import-data" type="file" accept="application/json" hidden></label>
+        </div>
+      </fieldset>
 
       <div class="dialog-actions">
-        <button id="clear-key" class="text-button" type="button">Clear key</button>
-        <button class="primary-button" value="save">Save settings</button>
+        <span class="muted small">Press <kbd>?</kbd> for shortcuts</span>
+        <button class="primary-button" value="save">Save</button>
       </div>
     </form>
   </dialog>
 
+  <dialog id="shortcuts-dialog" aria-labelledby="shortcuts-title">
+    <form method="dialog" class="shortcuts">
+      <div class="dialog-heading">
+        <h2 id="shortcuts-title">Keyboard shortcuts</h2>
+        <button class="icon-button" value="cancel" aria-label="Close">✕</button>
+      </div>
+      <dl>
+        <dt><kbd>/</kbd></dt><dd>Focus search</dd>
+        <dt><kbd>Shift</kbd> + <kbd>N</kbd></dt><dd>Next related video</dd>
+        <dt><kbd>W</kbd></dt><dd>Toggle Watch later</dd>
+        <dt><kbd>T</kbd></dt><dd>Toggle theme</dd>
+        <dt><kbd>Esc</kbd></dt><dd>Close menus</dd>
+        <dt><kbd>?</kbd></dt><dd>Show this help</dd>
+      </dl>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
   <footer>
     <span>LiteTube is an independent interface and is not affiliated with YouTube or Google.</span>
-    <span>Video playback is provided by YouTube.</span>
+    <span>Playback via youtube-nocookie.com · Data via public Invidious/Piped servers.</span>
+    <a href="https://github.com/VIcStyless/LiteTube" target="_blank" rel="noopener">Source</a>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

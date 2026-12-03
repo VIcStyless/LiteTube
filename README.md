@@ -4,43 +4,49 @@
   <img src="assets/litetube-logo.svg" width="360" alt="LiteTube — YouTube, lighter">
 </p>
 
-<p align="center"><strong>A lighter, low-overhead way to browse and play YouTube videos.</strong></p>
+<p align="center"><strong>A lighter, private way to browse and watch YouTube. No account. No API key. No tracking.</strong></p>
 
 <p align="center">
   <a href="https://vicstyless.github.io/LiteTube/">Open LiteTube</a> ·
   <a href="https://github.com/VIcStyless/LiteTube/issues">Report a bug</a>
 </p>
 
-LiteTube is a lightweight YouTube video browser built with plain HTML, CSS, and JavaScript.
+LiteTube is a fast YouTube front end built with plain HTML, CSS and JavaScript: no framework, no build step, no dependencies.
 
 > LiteTube is independent and is not affiliated with YouTube or Google.
 
 ## Features
 
-- Fast, framework-free interface
-- YouTube Data API search
-- Embedded YouTube playback
-- Direct playback from video URLs or 11-character IDs
-- Browser-local watch later and history
-- Lazy-loaded thumbnails
-- Responsive desktop and mobile layout
-- No analytics or third-party UI dependencies
+- **Works without an API key.** Search, trending, channels, related videos and comments come from public [Invidious](https://invidious.io) and [Piped](https://github.com/TeamPiped/Piped) servers.
+- **Automatic failover.** LiteTube discovers healthy servers, switches when one fails, tracks health per feature and remembers the fastest one.
+- **Search** with live suggestions, sorting (relevance, date, views, rating) and infinite scroll.
+- **Trending** for your region, which you can change in Settings.
+- **Watch page** with description, clickable timestamps, likes, views, related videos and comments.
+- **Channels** with their latest videos, plus **local subscriptions** and a private subscription feed.
+- **Watch later** and **history**, with resume-where-you-left-off progress bars.
+- **Autoplay** of the next related video (optional).
+- **Paste any YouTube link** (`watch`, `youtu.be`, `shorts`, `live`, `embed`, `?t=` timestamps, channel URLs) to open it directly.
+- **Shareable URLs** (`#/watch?v=…`, `#/search?q=…`, `#/channel/…`) and a working back button.
+- **Dark mode** that follows your system, with a manual toggle.
+- **Installable PWA** with an offline app shell. It also works as a share target, so you can share a YouTube link from your phone to LiteTube.
+- **Keyboard shortcuts**: `/` search, `Shift+N` next video, `W` watch later, `T` theme, `?` help.
+- **Backup and restore** of your saved videos, history and subscriptions as JSON.
+- Privacy-friendly playback through `youtube-nocookie.com`, and a strict Content Security Policy.
+- Responsive layout with skeleton loading, built with accessibility in mind.
+
+All your data (saved videos, history, subscriptions, settings) stays in your browser's `localStorage`.
 
 ## Try LiteTube
 
 Visit <https://vicstyless.github.io/LiteTube/>.
 
-Without an API key, you can still paste a YouTube video URL or video ID into the search box and play it.
+## Optional: YouTube Data API key
 
-## API key setup
+You don't need one. If every public server is unreachable, LiteTube can fall back to the official YouTube Data API v3 for search and trending. Add a key under **Settings → Advanced**. Restrict the key to the YouTube Data API and your domain.
 
-1. Create a Google Cloud project.
-2. Enable **YouTube Data API v3**.
-3. Create and restrict an API key.
-4. Open LiteTube and select the gear icon.
-5. Paste the key and save it.
+## Preferred server
 
-Restrict browser keys to the YouTube Data API and your approved domains. Never commit a private or unrestricted key. API search is subject to Google quota limits.
+LiteTube picks servers automatically. To pin your own (or a self-hosted) Invidious or Piped API instance, open **Settings → Server**, paste its URL and press **Test**. The instance must allow CORS.
 
 ## Run locally
 
@@ -52,30 +58,23 @@ Open <http://localhost:8000>.
 
 ## GitHub Pages
 
-Enable Pages in **Settings → Pages**:
-
-1. Set **Build and deployment → Source** to **GitHub Actions**.
-2. Commit `.github/workflows/pages.yml`.
-3. Open the **Actions** tab and run **Deploy LiteTube to GitHub Pages**.
-4. Your site will be available at:
-   `https://vicstyless.github.io/LiteTube/`
+Enable Pages in **Settings → Pages**, set **Source** to **GitHub Actions**, then push to `main`. The site is deployed by `.github/workflows/pages.yml`.
 
 ## Releases
 
-Push a version tag to create a release:
-
 ```sh
-git tag v1.0.0
-git push origin v1.0.0
+git tag v2.0.0
+git push origin v2.0.0
 ```
 
-This is handled automatically by `.github/workflows/release.yml`.
+`.github/workflows/release.yml` creates the GitHub release.
 
 ## Project files
 
-- `index.html` — page layout
-- `styles.css` — responsive styles
-- `app.js` — search, playback, and local lists
-- `assets/litetube-logo.svg` — logo and favicon
-- `.github/workflows/pages.yml` — Pages deployment
-- `.github/workflows/release.yml` — release automation
+- `index.html`: page layout
+- `styles.css`: responsive light/dark styles
+- `js/app.js`: UI, routing, player, lists and settings
+- `js/api.js`: keyless data layer (Invidious and Piped with failover)
+- `js/theme.js`: applies the saved theme before first paint
+- `sw.js`, `manifest.webmanifest`: PWA support
+- `assets/`: logo and app icons

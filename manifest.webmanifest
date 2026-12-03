@@ -1,0 +1,26 @@
+{
+  "name": "LiteTube",
+  "short_name": "LiteTube",
+  "description": "A lighter, private way to search and watch YouTube. No API key needed.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1012",
+  "theme_color": "#e62117",
+  "categories": ["entertainment", "video"],
+  "icons": [
+    { "src": "assets/litetube-logo.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  },
+  "shortcuts": [
+    { "name": "Watch later", "url": "./#/later" },
+    { "name": "Subscriptions", "url": "./#/subscriptions" }
+  ]
+}
