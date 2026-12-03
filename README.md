@@ -1,29 +1,81 @@
 # LiteTube
 
-LiteTube is a lightweight, static YouTube video browser designed to stay responsive on modest computers. It uses plain HTML, CSS, and JavaScript—no framework, build step, or analytics. Video playback is provided by YouTube's embedded player.
+<p align="center">
+  <img src="assets/litetube-logo.svg" width="360" alt="LiteTube — YouTube, lighter">
+</p>
+
+<p align="center"><strong>A lighter, low-overhead way to browse and play YouTube videos.</strong></p>
+
+<p align="center">
+  <a href="https://vicstyless.github.io/LiteTube/">Open LiteTube</a> ·
+  <a href="https://github.com/VIcStyless/LiteTube/issues">Report a bug</a>
+</p>
+
+LiteTube is a lightweight YouTube video browser built with plain HTML, CSS, and JavaScript.
+
+> LiteTube is independent and is not affiliated with YouTube or Google.
+
+## Features
+
+- Fast, framework-free interface
+- YouTube Data API search
+- Embedded YouTube playback
+- Direct playback from video URLs or 11-character IDs
+- Browser-local watch later and history
+- Lazy-loaded thumbnails
+- Responsive desktop and mobile layout
+- No analytics or third-party UI dependencies
+
+## Try LiteTube
+
+Visit <https://vicstyless.github.io/LiteTube/>.
+
+Without an API key, you can still paste a YouTube video URL or video ID into the search box and play it.
+
+## API key setup
+
+1. Create a Google Cloud project.
+2. Enable **YouTube Data API v3**.
+3. Create and restrict an API key.
+4. Open LiteTube and select the gear icon.
+5. Paste the key and save it.
+
+Restrict browser keys to the YouTube Data API and your approved domains. Never commit a private or unrestricted key. API search is subject to Google quota limits.
 
 ## Run locally
-
-Serve this directory over HTTP (the YouTube API may not work from a `file://` URL). For example:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>.
+Open <http://localhost:8000>.
 
-## Search setup
+## GitHub Pages
 
-Search uses the YouTube Data API v3 and requires a Google API key with that API enabled. Create a key in Google Cloud Console, then add it under the gear icon in LiteTube. You can choose session-only storage or remember it on this device. A browser app cannot keep an API key secret: restrict the key to the YouTube Data API and your deployed site's HTTP referrers, and monitor quota usage. Do not commit a private or unrestricted key.
+Enable Pages in **Settings → Pages**:
 
-Without a key, paste a YouTube video URL or 11-character video ID into the search box to play it. Saved videos and local watch history also work without search credentials.
+1. Set **Build and deployment → Source** to **GitHub Actions**.
+2. Commit `.github/workflows/pages.yml`.
+3. Open the **Actions** tab and run **Deploy LiteTube to GitHub Pages**.
+4. Your site will be available at:
+   `https://vicstyless.github.io/LiteTube/`
 
-## Included
+## Releases
 
-- Lightweight responsive interface and lazy-loaded thumbnails
-- YouTube Data API video search
-- YouTube embedded playback, including direct video links and IDs
-- Local Watch later list and recently played history
-- No framework, tracking scripts, or external UI dependencies
+Push a version tag to create a release:
 
-This independent project is not affiliated with YouTube or Google. YouTube API terms and embedded-player availability apply. It does not provide YouTube account sign-in, subscriptions, comments, playlists, or other account features; those require supported APIs, OAuth consent, and additional implementation.
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+This is handled automatically by `.github/workflows/release.yml`.
+
+## Project files
+
+- `index.html` — page layout
+- `styles.css` — responsive styles
+- `app.js` — search, playback, and local lists
+- `assets/litetube-logo.svg` — logo and favicon
+- `.github/workflows/pages.yml` — Pages deployment
+- `.github/workflows/release.yml` — release automation
